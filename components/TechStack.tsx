@@ -1,77 +1,69 @@
 export default function TechStack() {
+  const architectureLayers = [
+    {
+      title: 'Cryptography Layer',
+      description: 'BLS12-381 threshold primitives, distributed key generation, and aggregated signatures.',
+    },
+    {
+      title: 'Consensus Layer',
+      description: 'PBFT-derived validator network with deterministic quorum and fault isolation controls.',
+    },
+    {
+      title: 'Execution Layer',
+      description: 'Intent parsing, solver auction routing, and cross-domain settlement orchestration.',
+    },
+    {
+      title: 'Proof Layer',
+      description: 'Halo2 circuits for settlement validity, redistribution correctness, and auditability.',
+    },
+  ];
+
+  const implementationStack = [
+    ['Core language', 'Rust 2021'],
+    ['Crypto toolkit', 'arkworks + BLS12-381'],
+    ['Proof framework', 'Halo2'],
+    ['Consensus model', 'PBFT + DKG'],
+    ['Cross-chain messaging', 'LayerZero-compatible'],
+    ['Testing coverage', '353+ protocol tests'],
+  ];
+
   return (
-    <section className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          <span className="gradient-text">Proven Cryptography</span>
-        </h2>
-        <p className="text-center text-slate-400 text-lg mb-16 max-w-2xl mx-auto">
-          Built on peer-reviewed cryptographic primitives and production-grade Rust implementations.
+    <section className="section-shell pt-10 md:pt-14">
+      <div className="mx-auto w-full max-w-7xl">
+        <span className="section-kicker">Implementation depth</span>
+        <h2 className="section-title max-w-4xl">Built on cryptographic primitives that already survive production conditions.</h2>
+        <p className="section-subtitle">
+          IntentVault is engineered as a layered protocol stack so teams can integrate execution privacy without
+          replacing their existing infrastructure.
         </p>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="space-y-6">
-            <h3 className="text-2xl font-bold">Core Primitives</h3>
-
-            <div className="space-y-4">
-              <div className="border-l-4 border-blue-500 pl-4">
-                <h4 className="font-bold text-lg">BLS12-381</h4>
-                <p className="text-slate-300 text-sm">Pairing-friendly elliptic curve for threshold encryption and aggregatable signatures.</p>
-              </div>
-
-              <div className="border-l-4 border-purple-500 pl-4">
-                <h4 className="font-bold text-lg">Halo2 ZK Circuits</h4>
-                <p className="text-slate-300 text-sm">Non-interactive zero-knowledge proofs for compliance verification and MEV redistribution.</p>
-              </div>
-
-              <div className="border-l-4 border-pink-500 pl-4">
-                <h4 className="font-bold text-lg">Distributed Key Generation (DKG)</h4>
-                <p className="text-slate-300 text-sm">Feldman-VSS with secure dealer elimination. No single point of failure for key material.</p>
-              </div>
-
-              <div className="border-l-4 border-green-500 pl-4">
-                <h4 className="font-bold text-lg">Byzantine PBFT</h4>
-                <p className="text-slate-300 text-sm">1/3 fault tolerance with 2/3+1 quorum consensus. Optimistic path: 1 round per block.</p>
-              </div>
+        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <div className="panel rounded-3xl p-7 md:p-8">
+            <h3 className="text-2xl font-semibold">Layered architecture</h3>
+            <div className="mt-6 space-y-4">
+              {architectureLayers.map((layer) => (
+                <div key={layer.title} className="panel-muted rounded-2xl p-4">
+                  <h4 className="text-lg font-semibold">{layer.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300 md:text-base">{layer.description}</p>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="space-y-6">
-            <h3 className="text-2xl font-bold">Implementation Stack</h3>
-
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 rounded-lg p-6 space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-slate-300">Language</span>
-                <span className="font-bold">Rust 2021</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-300">ZK Framework</span>
-                <span className="font-bold">Halo2 v0.3</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-300">Crypto Library</span>
-                <span className="font-bold">ark-ff/ec</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-300">Consensus</span>
-                <span className="font-bold">Custom PBFT</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-300">Cross-Chain</span>
-                <span className="font-bold">LayerZero</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-300">Testing</span>
-                <span className="font-bold">353+ tests</span>
-              </div>
+          <div className="panel rounded-3xl p-7 md:p-8">
+            <h3 className="text-2xl font-semibold">Production stack</h3>
+            <div className="mt-6 divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#091325]/70">
+              {implementationStack.map(([label, value]) => (
+                <div key={label} className="flex items-center justify-between gap-4 px-4 py-3 text-sm md:text-base">
+                  <span className="text-slate-300">{label}</span>
+                  <span className="font-semibold text-white">{value}</span>
+                </div>
+              ))}
             </div>
-
-            <div className="bg-green-500/10 border border-green-800/30 rounded-lg p-4 space-y-2">
-              <p className="text-sm font-bold text-green-400">✓ Audited & Tested</p>
-              <p className="text-sm text-slate-300">
-                Phase 1 cryptography complete with 70+ tests. Phase 2-3 expansion (consensus, settlement, cross-chain) with 353+ tests. Security audit Q2 2026.
-              </p>
-            </div>
+            <p className="mt-6 rounded-2xl border border-emerald-300/30 bg-emerald-300/10 p-4 text-sm leading-relaxed text-emerald-100">
+              Security review cadence is aligned with every major deployment milestone to keep cryptography and economic
+              assumptions continuously validated.
+            </p>
           </div>
         </div>
       </div>

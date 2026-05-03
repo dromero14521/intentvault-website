@@ -2,12 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+:root {
+  --ink-0: #050812;
+  --ink-1: #08101f;
+  --ink-2: #101e34;
+  --text-main: #e6edf8;
+  --text-muted: #a4b6d2;
+  --line-soft: rgba(164, 182, 210, 0.28);
+  --surface: rgba(9, 17, 31, 0.72);
+  --surface-solid: #0b1426;
+  --accent-cyan: #47d7f2;
+  --accent-amber: #ffb85c;
 }
 
 html {
@@ -15,26 +26,147 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #0f172a 0%, #1a1f35 100%);
-  color: #e2e8f0;
+  min-height: 100vh;
+  font-family: var(--font-body), "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(65rem 36rem at -10% -12%, rgba(71, 215, 242, 0.2), transparent 60%),
+    radial-gradient(56rem 30rem at 110% -5%, rgba(255, 184, 92, 0.18), transparent 58%),
+    linear-gradient(155deg, var(--ink-0) 0%, var(--ink-1) 45%, #040710 100%);
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+a,
+button {
+  transition: all 220ms ease;
+}
+
+::selection {
+  color: #041320;
+  background: var(--accent-cyan);
+}
+
+.bg-ink {
+  background:
+    radial-gradient(65rem 36rem at -10% -12%, rgba(71, 215, 242, 0.2), transparent 60%),
+    radial-gradient(56rem 30rem at 110% -5%, rgba(255, 184, 92, 0.18), transparent 58%),
+    linear-gradient(155deg, var(--ink-0) 0%, var(--ink-1) 45%, #040710 100%);
+}
+
+.section-shell {
+  @apply px-5 py-24 md:px-8 md:py-28;
+}
+
+.section-kicker {
+  @apply mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em];
+  color: var(--accent-cyan);
+  border-color: rgba(71, 215, 242, 0.4);
+  background: rgba(8, 19, 35, 0.75);
+}
+
+.section-title {
+  @apply text-4xl font-semibold leading-tight md:text-6xl;
+}
+
+.section-subtitle {
+  @apply mt-4 max-w-3xl text-base leading-relaxed md:text-xl;
+  color: var(--text-muted);
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(16, 29, 50, 0.78), rgba(8, 17, 31, 0.9));
+  border: 1px solid var(--line-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 1.6rem 3.4rem rgba(2, 9, 21, 0.44);
+  backdrop-filter: blur(14px);
+}
+
+.panel-muted {
+  background: linear-gradient(180deg, rgba(10, 20, 37, 0.62), rgba(6, 13, 25, 0.88));
+  border: 1px solid rgba(164, 182, 210, 0.2);
+}
+
+.accent-gradient {
+  background: linear-gradient(95deg, var(--accent-cyan) 0%, #9ccdf8 45%, var(--accent-amber) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.glow {
-  box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+.chip {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(9, 18, 32, 0.72);
 }
 
-.glow-hover:hover {
-  box-shadow: 0 0 30px rgba(96, 165, 250, 0.5);
+.floating-orb {
+  position: absolute;
+  z-index: -1;
+  filter: blur(36px);
+  opacity: 0.58;
+  pointer-events: none;
 }
 
-.smooth-transition {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.floating-orb-cyan {
+  width: 22rem;
+  height: 22rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(71, 215, 242, 0.55) 0%, rgba(71, 215, 242, 0) 72%);
+  top: 4.2rem;
+  left: -5.5rem;
+  animation: drift 17s ease-in-out infinite;
+}
+
+.floating-orb-amber {
+  width: 20rem;
+  height: 20rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 184, 92, 0.48) 0%, rgba(255, 184, 92, 0) 72%);
+  top: 38rem;
+  right: -6rem;
+  animation: drift 15s ease-in-out infinite reverse;
+}
+
+.grid-haze {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(71, 215, 242, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(71, 215, 242, 0.04) 1px, transparent 1px);
+  background-size: 82px 82px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 45%, transparent 100%);
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0.75rem, 1.25rem, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -10,7 +10,7 @@ export default function Roadmap() {
         'Security audit completion',
       ],
       status: 'In Progress',
-      color: 'from-blue-500/20 to-blue-600/10',
+      progress: '68%',
     },
     {
       quarter: 'Q3 2026',
@@ -22,7 +22,7 @@ export default function Roadmap() {
         'TVL target: $50M+ intent value locked',
       ],
       status: 'Planned',
-      color: 'from-purple-500/20 to-purple-600/10',
+      progress: '35%',
     },
     {
       quarter: 'Q4 2026',
@@ -34,7 +34,7 @@ export default function Roadmap() {
         'MEV redistribution: $10M+ recovered to users',
       ],
       status: 'Planned',
-      color: 'from-pink-500/20 to-pink-600/10',
+      progress: '18%',
     },
     {
       quarter: 'Q1 2027',
@@ -46,54 +46,58 @@ export default function Roadmap() {
         'Integration with 10+ DEXs & protocols',
       ],
       status: 'Future',
-      color: 'from-green-500/20 to-green-600/10',
+      progress: '5%',
     },
   ];
 
   return (
-    <section id="roadmap" className="py-24 px-6 bg-slate-900/30">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          <span className="gradient-text">Development Roadmap</span>
-        </h2>
-        <p className="text-center text-slate-400 text-lg mb-16 max-w-2xl mx-auto">
-          Clear milestones on the path to multi-chain MEV elimination.
+    <section id="roadmap" className="section-shell">
+      <div className="mx-auto w-full max-w-7xl">
+        <span className="section-kicker">Execution plan</span>
+        <h2 className="section-title max-w-4xl">Roadmap built around protocol hardening, not just feature shipping.</h2>
+        <p className="section-subtitle">
+          Every phase combines technical delivery, validator onboarding, and measurable user value capture targets.
         </p>
 
-        <div className="space-y-6">
+        <div className="mt-12 space-y-5">
           {phases.map((phase, index) => (
-            <div
-              key={index}
-              className={`bg-gradient-to-r ${phase.color} border border-slate-700 rounded-lg p-8`}
-            >
-              <div className="flex justify-between items-start mb-6">
+            <article key={index} className="panel rounded-3xl p-6 md:p-8">
+              <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-sm font-bold text-blue-400 mb-2">{phase.quarter}</p>
-                  <h3 className="text-2xl font-bold">{phase.title}</h3>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-200">{phase.quarter}</p>
+                  <h3 className="mt-2 text-2xl font-semibold">{phase.title}</h3>
                 </div>
-                <span className="bg-slate-700/50 px-4 py-2 rounded text-sm font-semibold">
-                  {phase.status}
-                </span>
+                <div className="chip text-slate-100">{phase.status}</div>
               </div>
 
-              <ul className="space-y-3">
+              <ul className="space-y-2.5">
                 {phase.items.map((item, i) => (
-                  <li key={i} className="flex items-start space-x-3">
-                    <span className="text-green-400 font-bold mt-1">✓</span>
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-1 text-cyan-200">•</span>
                     <span className="text-slate-200">{item}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+
+              <div className="mt-6">
+                <div className="mb-2 flex items-center justify-between text-xs uppercase tracking-[0.14em] text-slate-300">
+                  <span>Delivery Progress</span>
+                  <span>{phase.progress}</span>
+                </div>
+                <div className="h-2 rounded-full bg-white/10">
+                  <div className="h-2 rounded-full bg-gradient-to-r from-cyan-300 to-amber-300" style={{ width: phase.progress }} />
+                </div>
+              </div>
+            </article>
           ))}
         </div>
 
-        <div className="mt-16 bg-gradient-to-r from-blue-500/10 to-purple-600/10 border border-blue-800/30 rounded-lg p-8 text-center">
-          <p className="text-xl font-bold mb-2">Year 5 Projection</p>
-          <p className="text-slate-300 mb-4">
+        <div className="panel mt-8 rounded-3xl p-8 text-center">
+          <p className="text-xl font-semibold md:text-2xl">Year 5 outlook</p>
+          <p className="mt-2 text-slate-200">
             $80-120M ARR base case | $200-400M bull case | $1.6B-$3.6B valuation
           </p>
-          <p className="text-sm text-slate-400">
+          <p className="mt-2 text-sm text-slate-400">
             Break-even Month 24-28 • Profitability Month 30-36 • TAM: $400B+ institutional flows
           </p>
         </div>

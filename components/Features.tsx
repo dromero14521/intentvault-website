@@ -1,56 +1,62 @@
 export default function Features() {
   const features = [
     {
-      title: 'Private Execution',
-      description: 'Threshold encryption ensures no single party sees plaintext until final settlement.',
-      icon: '🔒',
+      title: 'Encrypted Mempool Boundary',
+      description:
+        'Intent payloads remain unreadable until committee quorum verifies execution conditions and release criteria.',
+      tag: 'Privacy',
     },
     {
-      title: 'MEV Elimination',
-      description: 'Deterministic execution prevents front-running and sandwich attacks.',
-      icon: '🚫',
+      title: 'Solver Competition Without Leakage',
+      description:
+        'Blind auction mechanics let solvers compete on quality of outcome, not their ability to exploit exposed orderflow.',
+      tag: 'Auctions',
     },
     {
-      title: 'Cross-Chain Native',
-      description: 'Settle intents atomically across Ethereum, Arbitrum, Optimism, Solana, and more.',
-      icon: '🌉',
+      title: 'Cross-Chain Native Settlement',
+      description:
+        'Atomic execution paths support Ethereum and major L2s while preserving deterministic finality constraints.',
+      tag: 'Interop',
     },
     {
-      title: 'Fair Solver Auction',
-      description: 'Solvers compete for execution rights in sealed-bid Dutch auction format.',
-      icon: '⚡',
+      title: 'MEV Redistribution Engine',
+      description:
+        'Recovered execution value is split through protocol rules, routing the majority directly to end users.',
+      tag: 'Economics',
     },
     {
-      title: 'Zero-Knowledge Proofs',
-      description: 'Halo2 circuits verify compliance and MEV redistribution without exposure.',
-      icon: '📜',
+      title: 'Zero-Knowledge Compliance Layer',
+      description:
+        'Halo2 circuits prove settlement integrity and redistribution correctness without revealing private state.',
+      tag: 'Proofs',
     },
     {
-      title: 'Byzantine Resilient',
-      description: 'PBFT consensus with 1/3 fault tolerance through distributed key generation.',
-      icon: '✓',
+      title: 'Byzantine Fault Tolerant Core',
+      description:
+        'A PBFT-derived consensus module with DKG keeps intent execution resilient under adversarial committee behavior.',
+      tag: 'Consensus',
     },
   ];
 
   return (
-    <section id="features" className="py-24 px-6 bg-slate-900/30">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          <span className="gradient-text">Core Features</span>
-        </h2>
-        <p className="text-center text-slate-400 text-lg mb-16 max-w-2xl mx-auto">
-          Built on proven cryptographic primitives and production-grade consensus.
+    <section id="features" className="section-shell">
+      <div className="mx-auto w-full max-w-7xl">
+        <span className="section-kicker">Capabilities</span>
+        <h2 className="section-title max-w-4xl">Designed for institutions, power users, and solver networks at production scale.</h2>
+        <p className="section-subtitle">
+          IntentVault combines cryptography, consensus, and incentive design into one execution fabric that scales
+          without exposing user intent.
         </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 rounded-lg p-8 hover:border-blue-500 smooth-transition glow-hover space-y-4"
+              className="panel group rounded-3xl p-7 hover:border-cyan-200/45"
             >
-              <div className="text-4xl">{feature.icon}</div>
-              <h3 className="text-xl font-bold">{feature.title}</h3>
-              <p className="text-slate-300">{feature.description}</p>
+              <span className="chip text-cyan-200">{feature.tag}</span>
+              <h3 className="mt-5 text-2xl font-semibold leading-tight">{feature.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 md:text-base">{feature.description}</p>
             </div>
           ))}
         </div>

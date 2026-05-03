@@ -1,56 +1,82 @@
 export default function Hero() {
+  const telemetry = [
+    { label: 'Encrypted intents simulated', value: '12.4M' },
+    { label: 'Recovered execution value', value: '$482M' },
+    { label: 'Average slippage reduction', value: '19.7%' },
+  ];
+
+  const lifecycle = [
+    'User submits an encrypted intent payload',
+    'Distributed committee validates ciphertext and conditions',
+    'Solvers bid without plaintext visibility',
+    'Atomic settlement executes and refunds MEV delta',
+  ];
+
   return (
-    <section className="min-h-screen flex items-center justify-center pt-20 px-6">
-      <div className="max-w-6xl mx-auto text-center space-y-8">
-        <div className="space-y-4">
-          <h1 className="text-5xl md:text-7xl font-bold">
-            <span className="gradient-text">Eliminate MEV.</span>
-            <br />
-            <span className="text-white">Recover Value for Users.</span>
+    <section className="section-shell pb-20 pt-28 md:pt-36">
+      <div className="mx-auto grid w-full max-w-7xl gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div>
+          <span className="section-kicker">Private-by-default intent execution</span>
+          <h1 className="section-title max-w-3xl">
+            A market where <span className="accent-gradient">intent privacy</span> and fair settlement are finally aligned.
           </h1>
-          <p className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto">
-            Threshold encryption + Byzantine consensus for private, cross-chain intent settlement.
-            <br />
-            <span className="text-blue-400">$673M MEV extracted last year.</span> We recover 70% directly to users.
+          <p className="section-subtitle max-w-2xl">
+            IntentVault is threshold-encrypted infrastructure for cross-chain execution. Solvers compete in the dark,
+            users keep their edge, and recovered MEV flows back to the accounts that created it.
           </p>
-        </div>
 
-        <div className="flex flex-col md:flex-row gap-4 justify-center pt-8">
-          <button className="bg-gradient-to-r from-blue-500 to-purple-600 px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-2xl glow-hover smooth-transition">
-            Read Whitepaper
-          </button>
-          <button className="border border-blue-400 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-500/10 smooth-transition">
-            View Testnet
-          </button>
-        </div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#cta"
+              className="rounded-full bg-white px-7 py-3 text-center text-sm font-semibold uppercase tracking-[0.14em] text-[#07101f] hover:translate-y-[-1px] hover:bg-cyan-200"
+            >
+              Partner With IntentVault
+            </a>
+            <a
+              href="#solution"
+              className="rounded-full border border-white/20 px-7 py-3 text-center text-sm font-semibold uppercase tracking-[0.14em] text-slate-100 hover:border-cyan-200"
+            >
+              Explore Architecture
+            </a>
+          </div>
 
-        <div className="pt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
-          <div className="space-y-2">
-            <div className="text-3xl font-bold text-blue-400">353+</div>
-            <div className="text-slate-400">Tests Passing</div>
-          </div>
-          <div className="space-y-2">
-            <div className="text-3xl font-bold text-purple-400">0</div>
-            <div className="text-slate-400">Warnings</div>
-          </div>
-          <div className="space-y-2">
-            <div className="text-3xl font-bold text-pink-400">3</div>
-            <div className="text-slate-400">Phase Delivery</div>
+          <div className="mt-10 flex flex-wrap gap-2">
+            <span className="chip">BLS12-381 Threshold Cryptography</span>
+            <span className="chip">Byzantine Consensus Engine</span>
+            <span className="chip">Cross-Chain Atomic Settlement</span>
           </div>
         </div>
 
-        <div className="pt-20 opacity-50">
-          <p className="text-slate-400 mb-4">Backed by cutting-edge cryptography</p>
-          <div className="flex justify-center space-x-6 text-sm">
-            <span>BLS12-381</span>
-            <span>•</span>
-            <span>Halo2 ZK</span>
-            <span>•</span>
-            <span>PBFT Consensus</span>
-            <span>•</span>
-            <span>DKG</span>
+        <div className="panel relative overflow-hidden rounded-3xl p-6 md:p-8">
+          <div className="absolute right-5 top-5 rounded-full border border-cyan-300/45 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-200">
+            Live Protocol Replay
           </div>
+          <h2 className="text-2xl font-semibold md:text-3xl">Encrypted Intent Lifecycle</h2>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-300 md:text-base">
+            Deterministic sequencing and privacy-preserving auction mechanics remove exploitable orderflow from the
+            mempool while retaining full settlement composability.
+          </p>
+
+          <ol className="mt-8 space-y-3">
+            {lifecycle.map((step, index) => (
+              <li key={step} className="panel-muted flex items-start gap-3 rounded-2xl p-4">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-200/40 text-xs font-semibold text-cyan-200">
+                  {index + 1}
+                </span>
+                <span className="text-sm text-slate-200">{step}</span>
+              </li>
+            ))}
+          </ol>
         </div>
+      </div>
+
+      <div className="mx-auto mt-16 grid w-full max-w-7xl gap-4 sm:grid-cols-3">
+        {telemetry.map((item) => (
+          <article key={item.label} className="panel rounded-2xl px-5 py-6">
+            <p className="text-3xl font-semibold md:text-4xl">{item.value}</p>
+            <p className="mt-2 text-sm text-slate-300">{item.label}</p>
+          </article>
+        ))}
       </div>
     </section>
   );

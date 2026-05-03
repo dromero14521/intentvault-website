@@ -1,106 +1,57 @@
 export default function Footer() {
+  const groups = [
+    {
+      title: 'Protocol',
+      links: ['Whitepaper', 'Documentation', 'Audit Reports', 'Developer SDK'],
+    },
+    {
+      title: 'Community',
+      links: ['Discord', 'X / Twitter', 'Forum', 'Validator Program'],
+    },
+    {
+      title: 'Company',
+      links: ['Careers', 'Press Kit', 'Contact', 'Partner Network'],
+    },
+  ];
+
   return (
-    <footer className="bg-slate-950 border-t border-slate-800 py-12 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-8 mb-12">
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">IV</span>
-              </div>
-              <span className="font-bold gradient-text">IntentVault</span>
+    <footer className="border-t border-white/10 bg-[#040811] px-5 py-14 md:px-8">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="grid gap-10 md:grid-cols-[1.2fr_repeat(3,minmax(0,1fr))]">
+          <div className="max-w-sm space-y-4">
+            <div className="inline-flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-gradient-to-br from-cyan-300/35 to-amber-300/30 text-xs font-semibold">
+                IV
+              </span>
+              <span className="text-lg font-semibold">IntentVault</span>
             </div>
-            <p className="text-slate-400 text-sm">
-              Threshold encryption + MEV elimination for fair DeFi.
+            <p className="text-sm leading-relaxed text-slate-400">
+              Threshold-encrypted intent infrastructure that eliminates extractive ordering and restores value to users.
             </p>
           </div>
 
-          <div className="space-y-4">
-            <h4 className="font-bold">Protocol</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Whitepaper
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Documentation
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Audits
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-4">
-            <h4 className="font-bold">Community</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Discord
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Twitter
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Forum
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-4">
-            <h4 className="font-bold">Legal</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Terms of Service
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white smooth-transition">
-                  Disclaimer
-                </a>
-              </li>
-            </ul>
-          </div>
+          {groups.map((group) => (
+            <div key={group.title}>
+              <h4 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-200">{group.title}</h4>
+              <ul className="mt-4 space-y-2 text-sm text-slate-400">
+                {group.links.map((link) => (
+                  <li key={link}>
+                    <a href="#" className="hover:text-white">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="border-t border-slate-800 pt-8 flex justify-between items-center text-sm text-slate-400">
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-7 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; 2026 IntentVault Labs. All rights reserved.</p>
-          <div className="flex space-x-4">
-            <a href="#" className="hover:text-white smooth-transition">
-              Twitter
-            </a>
-            <a href="#" className="hover:text-white smooth-transition">
-              Discord
-            </a>
-            <a href="#" className="hover:text-white smooth-transition">
-              GitHub
-            </a>
+          <div className="flex items-center gap-4">
+            <a href="#" className="hover:text-white">X</a>
+            <a href="#" className="hover:text-white">Discord</a>
+            <a href="#" className="hover:text-white">GitHub</a>
           </div>
         </div>
       </div>

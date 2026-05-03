@@ -1,46 +1,49 @@
 export default function Problem() {
+  const painPoints = [
+    {
+      stat: '$673M+',
+      title: 'Annual extractive MEV',
+      description:
+        'Public orderflow leaks user intent to every watcher, creating a permanent tax through sandwiching and replay.',
+    },
+    {
+      stat: '15-25%',
+      title: 'Execution price distortion',
+      description:
+        'Cross-venue routing without protected auctions exposes users to avoidable slippage and spread widening.',
+    },
+    {
+      stat: '0',
+      title: 'Privacy guarantees on most intent rails',
+      description:
+        'Current systems reveal payloads before finalization, giving sophisticated actors deterministic arbitrage access.',
+    },
+    {
+      stat: 'Fragmented',
+      title: 'Cross-chain liquidity outcomes',
+      description:
+        'Bridge latency and siloed solvers create inconsistent fills and unreliable user outcomes in high-volatility windows.',
+    },
+  ];
+
   return (
-    <section id="problem" className="py-24 px-6 bg-slate-900/30">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          <span className="gradient-text">The Problem</span>
-        </h2>
-        <p className="text-center text-slate-400 text-lg mb-16 max-w-2xl mx-auto">
-          MEV (Maximal Extractable Value) is systematically extracted from users through front-running, sandwich attacks, and validator collusion.
+    <section id="problem" className="section-shell">
+      <div className="mx-auto w-full max-w-7xl">
+        <span className="section-kicker">Why the market breaks</span>
+        <h2 className="section-title max-w-4xl">The current execution layer rewards extraction, not user outcomes.</h2>
+        <p className="section-subtitle">
+          MEV is not a side effect anymore. It is infrastructure-level leakage caused by transparent pre-trade data and
+          adversarial ordering incentives.
         </p>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="bg-gradient-to-br from-red-500/10 to-red-600/5 border border-red-800/30 rounded-lg p-8 space-y-4">
-            <div className="text-4xl">📊</div>
-            <h3 className="text-xl font-bold">$673M Extracted Last Year</h3>
-            <p className="text-slate-300">
-              Flashbots reported $673M MEV extracted in 2023 alone. Users lose billions to front-runners and validators.
-            </p>
-          </div>
-
-          <div className="bg-gradient-to-br from-red-500/10 to-red-600/5 border border-red-800/30 rounded-lg p-8 space-y-4">
-            <div className="text-4xl">🔗</div>
-            <h3 className="text-xl font-bold">No Cross-Chain Privacy</h3>
-            <p className="text-slate-300">
-              Intent routing across chains exposes transaction intent to all validators and watchers globally.
-            </p>
-          </div>
-
-          <div className="bg-gradient-to-br from-red-500/10 to-red-600/5 border border-red-800/30 rounded-lg p-8 space-y-4">
-            <div className="text-4xl">⚡</div>
-            <h3 className="text-xl font-bold">Orderbook Fragmentation</h3>
-            <p className="text-slate-300">
-              Solvers compete inefficiently across DEXs. Users face slippage 15-25% above fair market price.
-            </p>
-          </div>
-
-          <div className="bg-gradient-to-br from-red-500/10 to-red-600/5 border border-red-800/30 rounded-lg p-8 space-y-4">
-            <div className="text-4xl">🚫</div>
-            <h3 className="text-xl font-bold">No User Control</h3>
-            <p className="text-slate-300">
-              Users cannot choose fair execution. Protocols capture MEV; validators compete for rent-seeking.
-            </p>
-          </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {painPoints.map((point) => (
+            <article key={point.title} className="panel rounded-3xl p-7 md:p-8">
+              <p className="text-sm uppercase tracking-[0.14em] text-amber-200">{point.stat}</p>
+              <h3 className="mt-3 text-2xl font-semibold">{point.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 md:text-base">{point.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
